@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZ Cinematics concept site</title>
+<meta name="claude:search" content="A dark, cinematic one-page portfolio and media kit for a Kashmir cinematographer. It has a snowy mountain hero with falling snow, a showreel player, three work categories, audience stats, sample packages and an enquiry form. Also described as a creator portfolio, influencer media kit or landing page concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: full-bleed alpine hero, then alternating dark bands; film-viewfinder details on the reel and cards. */
+:root{
+  --night:#0a1118;
+  --deep:#101b25;
+  --snow:#eaf2f7;
+  --mist:#93a6b4;
+  --saffron:#e3ab50;
+  --chinar:#d0602e;
+  --line:rgba(234,242,247,.12);
+  --display:"Fraunces",Georgia,serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--night);color:var(--snow);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--saffron);margin-bottom:16px}
+.eyebrow:after{content:"";display:block;width:44px;height:1px;background:var(--saffron);margin-top:12px;transform-origin:left;animation:grow 1s .3s both}
+.concept{background:var(--saffron);color:#201507;font-size:.8rem;font-weight:600;text-align:center;padding:8px 16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(10,17,24,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.sh{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.logo{font-family:var(--display);font-size:1.3rem;letter-spacing:.02em}
+.logo b{font-weight:600;font-style:italic;color:var(--saffron)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;font-weight:500;color:var(--mist)}
+nav ul a{position:relative;padding:4px 0;transition:color .2s}
+nav ul a:hover{color:var(--snow)}
+nav ul a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--saffron);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;border:1px solid var(--saffron);color:var(--snow);font:600 .92rem var(--body);cursor:pointer;background:transparent;transition:transform .25s,background .25s,box-shadow .25s}
+.btn.solid{background:var(--saffron);color:#201507}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(227,171,80,.25)}
+.btn.sm{padding:10px 20px;font-size:.85rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(90px,16vw,170px) 0 0;
+  background:radial-gradient(70% 60% at 78% 18%,rgba(227,171,80,.22),transparent 60%),linear-gradient(180deg,#0d1c2a 0%,#16303f 55%,#2b4254 100%);background-size:cover;background-position:center}
+.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;mix-blend-mode:luminosity}
+.sun{position:absolute;right:14%;top:14%;width:clamp(90px,14vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff1cf 0%,#f2c779 38%,rgba(227,171,80,0) 70%);filter:blur(1px);animation:breathe 7s ease-in-out infinite alternate}
+.range{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;pointer-events:none}
+.range svg{position:absolute;bottom:-1px;left:0;width:100%;height:100%}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(170px,26vw,300px)}
+.hero h1{font-size:clamp(2.8rem,8vw,6.2rem);max-width:11ch;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--saffron)}
+.hero p.sub{max-width:480px;margin:24px 0 34px;color:#cfe0ea;font-size:1.08rem}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .eyebrow,.hero h1,.hero .sub,.hero .cta{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.1s}.hero h1{animation-delay:.25s}.hero .sub{animation-delay:.45s}.hero .cta{animation-delay:.6s}
+.badge{position:absolute;z-index:3;right:24px;bottom:28px;display:flex;gap:12px;align-items:center;background:rgba(10,17,24,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;animation:rise 1s 1s both}
+.badge b{font-family:var(--display);font-size:1.9rem;font-weight:600;color:var(--saffron);line-height:1}
+.badge span{font-size:.78rem;color:var(--mist);line-height:1.3}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--deep);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:44px;padding:16px 0;animation:slide 38s linear infinite;font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--mist)}
+.marq span:after{content:"✦";margin-left:44px;color:var(--chinar);font-style:normal;font-size:.8rem}
+
+section{padding:clamp(70px,10vw,120px) 0}
+section h2{font-size:clamp(2rem,4.4vw,3.3rem);margin-bottom:18px;max-width:18ch}
+.lead{color:var(--mist);max-width:56ch;font-size:1.04rem}
+.band{background:var(--deep);border-block:1px solid var(--line)}
+
+/* reel */
+.reel{margin-top:44px;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(160deg,#25465d,#0f1b26 55%,#38281a);background-size:cover;background-position:center;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.reel svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.reel video{position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:5}
+.reel .play{position:relative;z-index:3;width:96px;height:96px;border-radius:50%;border:1px solid var(--saffron);background:rgba(10,17,24,.55);backdrop-filter:blur(6px);color:var(--saffron);font-size:1.6rem;cursor:pointer;transition:transform .25s,background .25s,color .25s;animation:pulse 2.2s ease-out infinite}
+.reel .play:hover{background:var(--saffron);color:#201507;transform:scale(1.07)}
+.vf i{position:absolute;width:30px;height:30px;border:2px solid rgba(234,242,247,.7);z-index:2}
+.vf i:nth-child(1){top:18px;left:18px;border-right:0;border-bottom:0}
+.vf i:nth-child(2){top:18px;right:18px;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:18px;left:18px;border-right:0;border-top:0}
+.vf i:nth-child(4){bottom:18px;right:18px;border-left:0;border-top:0}
+.rec{position:absolute;z-index:2;top:26px;left:64px;font:700 .76rem var(--body);letter-spacing:.16em;display:flex;align-items:center;gap:8px}
+.rec:before{content:"";width:10px;height:10px;border-radius:50%;background:#e5412d;animation:blink 1.2s steps(2) infinite}
+.tc{position:absolute;z-index:2;bottom:26px;right:64px;font:600 .8rem/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.reel small{position:absolute;z-index:2;bottom:26px;left:64px;color:var(--mist);font-size:.76rem}
+
+/* work */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.card{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:var(--night);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s}
+.card:hover{transform:translateY(-8px);border-color:rgba(227,171,80,.6);box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.thumb{aspect-ratio:4/5;position:relative;overflow:hidden}
+.thumb svg,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover .thumb svg,.card:hover .thumb img{transform:scale(1.07)}
+.thumb span{position:absolute;top:14px;left:14px;z-index:2;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:rgba(10,17,24,.6);backdrop-filter:blur(6px);padding:5px 12px;border-radius:99px}
+.thumb em{position:absolute;bottom:12px;right:14px;z-index:2;font:600 .7rem ui-monospace,Consolas,monospace;font-style:normal;color:rgba(234,242,247,.8)}
+.meta{padding:20px 22px 24px}
+.card h3{font-size:1.3rem;margin-bottom:6px}
+.card p{color:var(--mist);font-size:.9rem}
+
+/* kit */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.stat{padding:28px 22px;border:1px solid var(--line);border-radius:18px;background:var(--night)}
+.stat b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:600;color:var(--saffron);line-height:1.1}
+.stat span{color:var(--snow);font-size:.9rem;font-weight:500}
+.stat i{display:block;font-style:normal;font-size:.72rem;color:var(--mist);margin-top:6px}
+.stat.ok{border-color:rgba(227,171,80,.5);background:linear-gradient(160deg,rgba(227,171,80,.14),var(--night))}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.pk .card{padding:32px 28px;position:relative}
+.pk .card.hot{border-color:rgba(227,171,80,.6)}
+.pk .tag{position:absolute;top:18px;right:18px;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#201507;background:var(--saffron);padding:4px 10px;border-radius:99px}
+.pk h3{font-size:1.55rem;margin-bottom:4px}
+.price{color:var(--saffron);font-size:.88rem;font-weight:600}
+.pk ul{list-style:none;margin:20px 0 0;font-size:.92rem;color:var(--mist)}
+.pk li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
+.pk li:before{content:"";position:absolute;left:2px;top:17px;width:10px;height:5px;border-left:2px solid var(--saffron);border-bottom:2px solid var(--saffron);transform:rotate(-45deg)}
+.note{font-size:.8rem;color:var(--mist);margin-top:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;counter-reset:s}
+.step{padding:0 26px 0 0;position:relative}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-style:italic;font-size:2.6rem;color:var(--chinar);display:block;line-height:1;margin-bottom:14px}
+.step:after{content:"";position:absolute;top:22px;left:56px;right:14px;height:1px;background:var(--line)}
+.step:last-child:after{display:none}
+.step h3{font-size:1.2rem;margin-bottom:6px}
+.step p{color:var(--mist);font-size:.9rem}
+
+/* enquire */
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+form{display:grid;gap:16px;padding:32px;border:1px solid var(--line);border-radius:20px;background:var(--night)}
+label{font-size:.8rem;font-weight:600;color:var(--mist)}
+input,select,textarea{width:100%;margin-top:7px;padding:14px 16px;background:var(--deep);border:1px solid var(--line);border-radius:12px;color:var(--snow);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(227,171,80,.2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dm{display:inline-flex;margin-top:26px}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mist);font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--saffron)}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,171,80,.5)}100%{box-shadow:0 0 0 30px rgba(227,171,80,0)}}
+@keyframes breathe{from{transform:scale(1);opacity:.85}to{transform:scale(1.12);opacity:1}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:0}}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.layer{transition:transform .2s ease-out;will-change:transform}
+
+@media(max-width:860px){
+  nav ul{display:none}
+  .grid,.pk,.stats{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}.step:after{display:none}
+  .two{grid-template-columns:1fr;gap:40px}
+  .badge{position:relative;right:auto;bottom:auto;margin:-120px 24px 24px;width:max-content}
+}
+@media(max-width:560px){
+  .grid,.pk,.stats,.row,.steps{grid-template-columns:1fr}
+  form{padding:22px}
+  .logo{white-space:nowrap;font-size:1.15rem}
+  .btn{white-space:nowrap}
+  nav .wrap{height:58px}
+  nav .btn.sm{padding:9px 16px;font-size:.8rem}
+  .sun{right:4%;top:1%;width:64px}
+  .hero{padding-top:70px}
+  .hero .wrap{padding-bottom:200px}
+  .badge{margin-top:-96px}
+  .vf i{width:20px;height:20px}.rec{left:48px;top:22px}.tc{right:48px}.reel small{display:none}
+  .reel .play{width:72px;height:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="concept">Concept preview by <strong>ChinarWeb</strong> for Musaib Zahoor. Images, reel and rates are placeholders until you share your own.</div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">MZ <b>Cinematics</b></a>
+  <ul><li><a href="#reel">Showreel</a></li><li><a href="#work">Work</a></li><li><a href="#kit">Media kit</a></li><li><a href="#process">Process</a></li><li><a href="#enquire">Enquire</a></li></ul>
+  <a class="btn solid sm" href="#enquire">Book a campaign</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img class="photo" src="assets/hero.jpg" alt="" onerror="this.remove()">
+  <div class="sun layer" data-s=".02"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="range" aria-hidden="true">
+    <svg class="layer" data-s=".05" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice"><defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2f7"/><stop offset=".22" stop-color="#8fb0c6"/><stop offset=".55" stop-color="#27465b"/><stop offset="1" stop-color="#16303f"/></linearGradient></defs>
+      <path fill="url(#g1)" d="M0 430 L110 350 L210 400 L350 250 L470 360 L560 300 L700 410 L830 270 L950 380 L1090 230 L1210 350 L1330 290 L1440 370 V600 H0Z"/></svg>
+    <svg class="layer" data-s=".09" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+      <path fill="#14293a" d="M0 490 L150 410 L270 460 L430 340 L570 450 L710 390 L870 480 L1010 370 L1170 470 L1310 410 L1440 460 V600 H0Z"/></svg>
+    <svg class="layer" data-s=".14" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+      <path fill="#0a1118" d="M0 548 L190 490 L340 530 L520 465 L700 540 L900 480 L1100 545 L1280 500 L1440 540 V600 H0Z"/>
+      <g fill="#0a1118"><path d="M60 560 l18-70 l18 70z M92 560 l14-52 l14 52z M1290 560 l20-78 l20 78z M1330 560 l15-58 l15 58z M1370 560 l18-68 l18 68z"/></g></svg>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">Cinematographer · Kashmir</div>
+    <h1>Kashmir, shot like <em>cinema.</em></h1>
+    <p class="sub">Nature, travel and song films for brands, labels and artists. The valley's light, in front of an audience of 153K.</p>
+    <div class="cta"><a class="btn solid" href="#reel">&#9654;&nbsp; Watch the showreel</a><a class="btn" href="#kit">View media kit</a></div>
+  </div>
+  <div class="badge"><b>153K</b><span>Instagram<br>followers</span></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Srinagar</span><span>Dal Lake</span><span>Gulmarg</span><span>Pahalgam</span><span>Sonamarg</span><span>Betaab Valley</span><span>Doodhpathri</span><span>Gurez</span>
+  <span>Srinagar</span><span>Dal Lake</span><span>Gulmarg</span><span>Pahalgam</span><span>Sonamarg</span><span>Betaab Valley</span><span>Doodhpathri</span><span>Gurez</span>
+</div></div>
+
+<section id="reel"><div class="wrap">
+  <div class="eyebrow">Showreel</div>
+  <h2>A few minutes of the valley, in motion.</h2>
+  <p class="lead">Snow, chinar leaves, lake light. The reel brands ask to see first, one tap from the top of the page.</p>
+  <div class="reel rv" id="reelBox" style="background-image:url(assets/poster.jpg),linear-gradient(160deg,#25465d,#0f1b26 55%,#38281a)">
+    <svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a52"/><stop offset=".7" stop-color="#d9915a"/><stop offset="1" stop-color="#f2c779"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#rs)" opacity=".55"/><circle cx="560" cy="300" r="46" fill="#ffe3a8" opacity=".85"/>
+      <path d="M0 330 L120 250 L220 310 L340 200 L450 300 L560 250 L680 320 L800 260 V450 H0Z" fill="#12263a" opacity=".9"/>
+      <path d="M0 390 L160 340 L300 380 L470 330 L640 385 L800 350 V450 H0Z" fill="#0a1118"/></svg>
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="rec" aria-hidden="true">REC</div>
+    <div class="tc" id="tc" aria-hidden="true">00:00:00:00</div>
+    <small id="reelNote">Placeholder: add assets/showreel.mp4 to play the real reel</small>
+    <button class="play" id="playBtn" aria-label="Play showreel">&#9654;</button>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="eyebrow">Selected work</div>
+  <h2>Nature, travel and songs.</h2>
+  <p class="lead">The three kinds of project brands book most often.</p>
+  <div class="grid">
+    <article class="card rv"><div class="thumb">
+      <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="n1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8aa8"/><stop offset="1" stop-color="#dbe9f2"/></linearGradient></defs>
+        <rect width="300" height="375" fill="url(#n1)"/><path d="M0 230 L70 130 L120 190 L180 90 L250 200 L300 150 V375 H0Z" fill="#eaf2f7"/><path d="M0 270 L90 200 L160 250 L230 190 L300 250 V375 H0Z" fill="#7d9db3"/>
+        <g fill="#14293a"><path d="M20 375 l22-100 l22 100z M60 375 l18-80 l18 80z M210 375 l24-110 l24 110z M250 375 l18-76 l18 76z"/></g></svg>
+      <img src="assets/work-1.jpg" alt="" onerror="this.remove()"><span>Nature</span><em>REEL 01</em></div>
+      <div class="meta"><h3>Winter in the valley</h3><p>Snow, mist and slow cinematic landscapes.</p></div></article>
+    <article class="card rv"><div class="thumb">
+      <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="n2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3b5a"/><stop offset=".55" stop-color="#e0885a"/><stop offset="1" stop-color="#f2c779"/></linearGradient></defs>
+        <rect width="300" height="375" fill="url(#n2)"/><circle cx="210" cy="190" r="30" fill="#ffe3a8"/><path d="M0 230 L80 170 L150 215 L230 160 L300 210 V260 H0Z" fill="#1d2b44"/>
+        <rect y="250" width="300" height="125" fill="#1a2a40"/><rect x="170" y="258" width="90" height="10" rx="5" fill="#ffe3a8" opacity=".5"/>
+        <path d="M70 300 q40 14 80 0 l-8 12 q-32 8 -64 0z" fill="#0a1118"/><path d="M110 296 v-24" stroke="#0a1118" stroke-width="3"/></svg>
+      <img src="assets/work-2.jpg" alt="" onerror="this.remove()"><span>Travel</span><em>REEL 02</em></div>
+      <div class="meta"><h3>Destination films</h3><p>Hotels, resorts and tourism boards across Kashmir.</p></div></article>
+    <article class="card rv"><div class="thumb">
+      <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="n3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f1a"/><stop offset="1" stop-color="#d0602e"/></linearGradient></defs>
+        <rect width="300" height="375" fill="url(#n3)"/><circle cx="150" cy="170" r="70" fill="#f2a24a" opacity=".85"/>
+        <g fill="#0a1118" opacity=".92"><rect x="30" y="290" width="10" height="40"/><rect x="48" y="270" width="10" height="60"/><rect x="66" y="255" width="10" height="75"/><rect x="84" y="280" width="10" height="50"/><rect x="102" y="240" width="10" height="90"/><rect x="120" y="262" width="10" height="68"/><rect x="138" y="228" width="10" height="102"/><rect x="156" y="258" width="10" height="72"/><rect x="174" y="245" width="10" height="85"/><rect x="192" y="276" width="10" height="54"/><rect x="210" y="258" width="10" height="72"/><rect x="228" y="288" width="10" height="42"/><rect x="246" y="300" width="10" height="30"/></g>
+        <path d="M0 340 L300 340 V375 H0Z" fill="#0a1118"/></svg>
+      <img src="assets/work-3.jpg" alt="" onerror="this.remove()"><span>Songs</span><em>REEL 03</em></div>
+      <div class="meta"><h3>Song promotion</h3><p>Visuals and reels that carry a release.</p></div></article>
+  </div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+  <div class="eyebrow">Media kit</div>
+  <h2>Everything a brand needs to say yes.</h2>
+  <p class="lead">Audience, formats and packages in one place, so a campaign manager never has to chase anyone in the DMs.</p>
+  <div class="stats">
+    <div class="stat ok rv"><b id="cnt">153K</b><span>Instagram followers</span><i>From the public profile</i></div>
+    <div class="stat rv"><b>—</b><span>Average reel views</span><i>To be filled in by Musaib</i></div>
+    <div class="stat rv"><b>—%</b><span>Audience in India</span><i>To be filled in by Musaib</i></div>
+    <div class="stat rv"><b>—%</b><span>Engagement rate</span><i>To be filled in by Musaib</i></div>
+  </div>
+  <div class="pk">
+    <div class="card rv"><h3>Reel</h3><div class="price">Rate on request</div><ul><li>One reel, 15 to 30 seconds</li><li>Cinematic edit with audio</li><li>Posted on @mz_cinematics</li></ul></div>
+    <div class="card hot rv"><span class="tag">Popular</span><h3>Song promotion</h3><div class="price">Rate on request</div><ul><li>Concept and shoot</li><li>Reel plus stories</li><li>Pinned for the campaign</li></ul></div>
+    <div class="card rv"><h3>Brand film</h3><div class="price">Custom quote</div><ul><li>One or more shoot days</li><li>60 to 120 second film</li><li>Cut-downs for social</li></ul></div>
+  </div>
+  <p class="note">Package contents are sample wording. Final deliverables and rates are set by Musaib.</p>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>From first message to final cut.</h2>
+  <div class="steps">
+    <div class="step rv"><h3>Brief</h3><p>Tell us the product, the date and the mood you want.</p></div>
+    <div class="step rv"><h3>Plan</h3><p>Locations, shot list and timeline agreed before the shoot.</p></div>
+    <div class="step rv"><h3>Shoot</h3><p>On location in the valley, in the best light of the day.</p></div>
+    <div class="step rv"><h3>Deliver</h3><p>Edited, graded and ready in the formats you post in.</p></div>
+  </div>
+</div></section>
+
+<section id="enquire"><div class="wrap two">
+  <div class="rv">
+    <div class="eyebrow">Enquire</div>
+    <h2>Let's shoot something.</h2>
+    <p class="lead">Tell us about the campaign. Replies come straight from Musaib, not from an agency.</p>
+    <a class="btn dm" href="https://www.instagram.com/mz_cinematics/">Or DM @mz_cinematics</a>
+  </div>
+  <form id="f" class="rv">
+    <div class="row"><label>Your name<input id="f-name" name="name" required autocomplete="name"></label><label>Brand or company<input id="f-brand" name="brand"></label></div>
+    <div class="row"><label>Email<input id="f-email" type="email" name="email" required autocomplete="email"></label><label>Phone or WhatsApp<input id="f-phone" name="phone" autocomplete="tel"></label></div>
+    <label>Project type<select id="f-type" name="type"><option>Reel</option><option>Song promotion</option><option>Brand film</option><option>Other</option></select></label>
+    <label>Budget (optional)<input id="f-budget" name="budget" placeholder="e.g. ₹25,000"></label>
+    <label>Project details<textarea id="f-msg" name="msg" rows="4" required></textarea></label>
+    <button class="btn solid" type="submit" style="justify-content:center">Send enquiry</button>
+    <p class="note" id="status" role="status" style="margin:0">Demo form. On the live site this goes to Musaib's email or WhatsApp.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© MZ Cinematics · Kashmir</span><span>Concept site by <a href="#top">ChinarWeb</a></span></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  root.classList.add('js');
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.rv');
+  els.forEach(function(el,i){el.style.setProperty('--d',((i%3)*0.12)+'s')});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  // nav shadow + hero parallax
+  var nav=document.getElementById('nav'),layers=document.querySelectorAll('.layer');
+  addEventListener('scroll',function(){
+    nav.classList.toggle('sh',scrollY>10);
+    if(still||scrollY>900)return;
+    layers.forEach(function(l){l.style.transform='translateY('+(scrollY*l.dataset.s*-1)+'px)'});
+  },{passive:true});
+
+  // follower count-up
+  var n=document.getElementById('cnt'),done=false;
+  if(!still&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!done){done=true;var s=Date.now(),iv=setInterval(function(){var t=Math.min((Date.now()-s)/1400,1);n.textContent=Math.round(153*(1-Math.pow(1-t,3)))+'K';if(t>=1)clearInterval(iv)},40);o.disconnect()}},{threshold:.6}).observe(n);
+  }
+
+  // viewfinder timecode
+  var tc=document.getElementById('tc'),t0=Date.now();
+  function p(x){return(x<10?'0':'')+x}
+  if(!still)setInterval(function(){var d=Date.now()-t0,f=Math.floor(d%1000/41.67),s=Math.floor(d/1000)%60,m=Math.floor(d/60000)%60;tc.textContent='00:'+p(m)+':'+p(s)+':'+p(f)},42);
+
+  // falling snow
+  var c=document.getElementById('snow'),x=c.getContext('2d'),fl=[],W,H;
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  size();addEventListener('resize',size);
+  for(var i=0;i<(still?0:110);i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2.2+.5,v:Math.random()*.7+.3,d:Math.random()*Math.PI*2});
+  (function loop(){
+    x.clearRect(0,0,W,H);x.fillStyle='rgba(234,242,247,.8)';
+    fl.forEach(function(f){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.4+.15;if(f.y>H){f.y=-5;f.x=Math.random()*W}if(f.x>W)f.x=0;x.globalAlpha=f.r/2.7;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()});
+    requestAnimationFrame(loop);
+  })();
+
+  // reel
+  document.getElementById('playBtn').addEventListener('click',function(){
+    var box=document.getElementById('reelBox'),btn=this,v=document.createElement('video');
+    v.src='assets/showreel.mp4';v.controls=true;v.autoplay=true;v.playsInline=true;
+    v.onerror=function(){v.remove();btn.hidden=false;document.getElementById('reelNote').textContent='Showreel not added yet (assets/showreel.mp4).'};
+    box.appendChild(v);btn.hidden=true;
+  });
+
+  // demo form
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('status').textContent='Thanks. This is a demo, so nothing was sent.';
+    this.reset();
+  });
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
